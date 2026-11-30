@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.s3v
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+supabase/.temp/
+scripts/out/
