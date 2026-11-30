@@ -7,7 +7,8 @@ Analisi completa del legacy: stack HTML statico, 38 report, archivio indicatori 
 ## Fase 2 — Architettura ✅ (questo documento + ADR)
 Stack: Next.js 15 + Supabase + Vercel + ECharts. Schema DB + RLS in `db/schema.sql`.
 
-## Fase 3 — Repo + staging ✅ (repo live, build verificata) / ⏳ runbook da eseguire
+## Fase 3 — Repo + demo pubblica ✅ / ⏳ staging completo da eseguire
+- **DEMO PUBBLICA (senza dominio)**: https://8bnd6257y6-a11y.github.io/wine-intelligence-platform/ — export statico su GitHub Pages (branch `gh-pages`, workflow `.github/workflows/demo-pages.yml` su push a `main`), dati migrati baked-in: 38 report × it/en, 264 indicatori, 145 fonti. Verificata: tutte le rotte 200, contenuti presenti.
 - [x] Repository privato `8bnd6257y6-a11y/wine-intelligence-platform` (main + develop, sync `be5474c9`)
 - [x] Scaffold Next.js (pagine A–E, auth, admin gate, i18n, middleware) — **typecheck + `next build` verdi** (Node 22, next 15.5.29, react 19.3.1)
 - [x] Schema SQL + RLS + ruoli + `db/test-rls.sql`
