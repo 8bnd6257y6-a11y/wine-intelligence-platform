@@ -24,23 +24,26 @@ Stack: Next.js 15 + Supabase + Vercel + ECharts. Schema DB + RLS in `db/schema.s
 - [ ] Progetto Supabase reale + `schema.sql` + bucket storage (runbook STAGING.md)
 - [ ] Esecuzione test RLS su staging (anon vs registered vs premium vs admin)
 
-## Fase 5 — Frontend aree funzionali ⏳
-- [ ] Home con KPI, ultimi report, grafici ECharts, newsletter CTA
-- [ ] `/market-data` da `indicators` (filtri, confronti temporali, export per tier)
-- [ ] `/reports` + `/reports/[slug]` da DB con RLS
-- [ ] `/observatory` (confronti), `/insights`, `/fonti`
-- [ ] Admin: gestione utenti/report/indicatori/fonti/ads/audit
+## Fase 5 — Frontend aree funzionali ✅ (codice completo, build verde)
+- [x] Home con ultimi report da DB, AdSlot, newsletter form
+- [x] `/market-data` da `indicators` con grafico ECharts + filtri per indicatore/Paese
+- [x] `/reports` (ricerca) + `/reports/[slug]` da DB con RLS (404 se tier insufficiente), blocchi, JSON-LD, AdSlot
+- [x] `/observatory` confronto fino a 4 indicatori per Paese (client, dati già filtrati server-side)
+- [x] `/fonti` da tabella `sources` per categoria
+- [x] Admin: dashboard + users (cambio ruolo) + reports (stato) + ads (attiva/disattiva) — server action con check admin + audit log
 
 ## Fase 6 — Migrazione contenuti ⏳
 - [ ] `npm run migrate:legacy` → seed DB (report `verified=false`, 38 slug, ~254 indicatori, 145 fonti)
 - [ ] Asset su Storage (`public-assets`)
 - [ ] Verifica 1:1 dei contenuti migrati vs legacy
 
-## Fase 7 — SEO, analytics, privacy, sicurezza ⏳
-- [ ] sitemap.xml dinamico, robots.txt, canonical, JSON-LD, hreflang it/en
-- [ ] Rimozione tracking legacy (geojs/abacus) — già assenti nello scaffold
-- [ ] Analytics privacy-friendly + cookie banner + consensi
-- [ ] Security headers (già in next.config), rate limiting, backup/restore documentati
+## Fase 7 — SEO, analytics, privacy, sicurezza ✅ (codice) / ⏳ verifica su staging
+- [x] sitemap.xml dinamico (solo contenuti pubblici), robots.txt (blocca /api, /admin, /account), canonical + hreflang it/en, JSON-LD Organization/Article
+- [x] Tracking legacy (geojs/abacus) assente nello scaffold
+- [x] Analytics privacy-friendly (`/api/analytics`: no IP, country aggregato, rate limit) + cookie banner + tabella `consents`
+- [x] Security headers in next.config (CSP, frame-ancestors, nosniff, Permissions-Policy) + rate limiting su newsletter
+- [x] Pagine legali: privacy, cookie, termini (bozze da verifica legale)
+- [ ] Verifica end-to-end su staging (STAGING.md)
 
 ## Fase 8 — Test, doc, rilascio ⏳
 - [ ] Test: auth, permessi, URL diretti riservati, responsive, perf, SEO, backup

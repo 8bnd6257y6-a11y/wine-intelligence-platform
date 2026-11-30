@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '../globals.css';
+import CookieBanner from '@/components/CookieBanner';
+import { organizationJsonLd } from '@/lib/seo';
 import { isLocale, locales, type Locale } from '@/lib/i18n';
 
 export const metadata: Metadata = {
@@ -36,7 +38,14 @@ export default async function LocaleLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        />
+        {children}
+        <CookieBanner />
+      </body>
     </html>
   );
 }
