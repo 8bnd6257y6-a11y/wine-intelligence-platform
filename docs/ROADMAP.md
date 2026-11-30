@@ -7,13 +7,14 @@ Analisi completa del legacy: stack HTML statico, 38 report, archivio indicatori 
 ## Fase 2 — Architettura ✅ (questo documento + ADR)
 Stack: Next.js 15 + Supabase + Vercel + ECharts. Schema DB + RLS in `db/schema.sql`.
 
-## Fase 3 — Repo + staging ✅ scaffold / ⏳ runbook
-- [x] Repository privato `wine-intelligence-platform` + branch `develop`
-- [x] Scaffold Next.js (pagine A–E, auth login, admin gate, i18n, middleware)
-- [x] Schema SQL + RLS + ruoli
-- [x] Mappa redirect 40 URL legacy + script migrazione
-- [ ] Eseguire `docs/STAGING.md` (servono credenziali Supabase/Vercel dell'account)
-- [ ] CI GitHub Actions (lint/typecheck/build su PR)
+## Fase 3 — Repo + staging ✅ (repo live, build verificata) / ⏳ runbook da eseguire
+- [x] Repository privato `8bnd6257y6-a11y/wine-intelligence-platform` (main + develop, sync `be5474c9`)
+- [x] Scaffold Next.js (pagine A–E, auth, admin gate, i18n, middleware) — **typecheck + `next build` verdi** (Node 22, next 15.5.29, react 19.3.1)
+- [x] Schema SQL + RLS + ruoli + `db/test-rls.sql`
+- [x] Mappa redirect 40 URL legacy + `migrate-legacy.mjs` **eseguito e verificato**: 38 report, 283 indicatori, 147 fonti in `scripts/out/`
+- [x] CI GitHub Actions (`.github/workflows/ci.yml`: typecheck + build su PR)
+- [ ] Eseguire `docs/STAGING.md` (servono progetto Supabase + progetto Vercel dell'account)
+- [ ] Collegare Vercel al repo: `develop` → preview staging, `main` → production (dominio in Fase 8)
 
 ## Fase 4 — Backend, DB e autenticazione 🛠 (codice pronto, da collegare a Supabase reale)
 - [x] Auth completa nel codice: registrazione + verifica email (`/api/auth/callback`), reset/update password, logout, eliminazione account GDPR (`/api/account/delete` con audit log)
