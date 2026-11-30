@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { p } from '@/lib/paths';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -21,7 +22,7 @@ export default function LoginPage() {
       setMessage(error.message);
       return;
     }
-    window.location.href = '/it/account';
+    window.location.href = p('/it/account');
   }
 
   return (

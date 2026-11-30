@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { p } from '@/lib/paths';
 
 export default function AccountPanel({
   email,
@@ -48,13 +49,13 @@ export default function AccountPanel({
   }
 
   async function logout() {
-    await fetch('/api/auth/signout', { method: 'POST' });
+    await fetch(p('/api/auth/signout'), { method: 'POST' });
     router.push('/it');
   }
 
   async function deleteAccount() {
     if (!confirm('Eliminare definitivamente l\'account e tutti i dati associati?')) return;
-    const res = await fetch('/api/account/delete', { method: 'POST' });
+    const res = await fetch(p('/api/account/delete'), { method: 'POST' });
     if (res.ok) router.push('/it');
     else setMsg('Errore durante l\'eliminazione.');
   }

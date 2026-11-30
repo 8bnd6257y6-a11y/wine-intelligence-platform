@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { p } from '@/lib/paths';
 
 const KEY = 'wi-consent-v1';
 
@@ -53,8 +54,8 @@ export default function CookieBanner() {
     >
       <span style={{ flex: 1, minWidth: 240, fontSize: 14 }}>
         Usiamo solo cookie tecnici e, con il tuo consenso, analytics anonimi (nessun IP, nessun tracciamento di terze parti).
-        Leggi l&apos;<a href="/it/legal/cookie" style={{ color: 'var(--gold)' }}>informativa cookie</a> e la{' '}
-        <a href="/it/legal/privacy" style={{ color: 'var(--gold)' }}>privacy policy</a>.
+        Leggi l&apos;<a href={p('/it/legal/cookie')} style={{ color: 'var(--gold)' }}>informativa cookie</a> e la{' '}
+        <a href={p('/it/legal/privacy')} style={{ color: 'var(--gold)' }}>privacy policy</a>.
       </span>
       <button onClick={() => accept(true)} className="badge" style={{ border: 0, padding: '10px 16px', cursor: 'pointer' }}>
         Accetta tutti

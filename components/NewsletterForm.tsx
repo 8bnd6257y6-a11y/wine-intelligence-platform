@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { p } from '@/lib/paths';
 
 /** Iscrizione newsletter separata dalla registrazione (double opt-in lato server). */
 export default function NewsletterForm() {
@@ -13,7 +14,7 @@ export default function NewsletterForm() {
     setLoading(true);
     setMsg(null);
     try {
-      const res = await fetch('/api/newsletter/subscribe', {
+      const res = await fetch(p('/api/newsletter/subscribe'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, locale: document.documentElement.lang }),

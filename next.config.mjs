@@ -2,12 +2,23 @@ import { readFileSync } from 'node:fs';
 
 // DEMO_EXPORT=1 → build statica (output: 'export') per la versione demo su GitHub Pages,
 // con dati baked-in da data/demo/*.json e senza API dinamiche.
+// GitHub Pages serve il progetto sotto /<repo>/: serve basePath/assetPrefix.
 const DEMO = process.env.DEMO_EXPORT === '1';
+const DEMO_BASE = '/wine-intelligence-platform';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  ...(DEMO ? { output: 'export', images: { unoptimized: true } } : {}),
+  ...(DEMO
+    ? {
+        output: 'export',
+        basePath: DEMO_BASE,
+        assetPrefix: `${DEMO_BASE}/`,
+        images: { unoptimized: true },
+      }
+    : {}),
+  // iniettato nel client bundle: usado dai fetch/location raw
+  env: { NEXT_PUBLIC_BASE_PATH: DEMO ? DEMO_BASE : '' },
   // Le immagini legacy restano sul dominio viejo fino al cutover; poi migrano su Supabase Storage.
   images: {
     unoptimized: DEMO,
