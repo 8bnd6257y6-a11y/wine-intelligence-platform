@@ -1,8 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { setUserRole } from '../actions';
 
-export const dynamic = 'force-dynamic';
-
 export default async function AdminUsersPage() {
   const supabase = await createClient();
   // RLS admin: vede tutti i profili

@@ -1,0 +1,842 @@
+[
+  {
+    "url": "https://wine-economics.org/",
+    "name": "AAWE — American Association of Wine Economists",
+    "category": "ECO",
+    "slug": "wine_economics_org"
+  },
+  {
+    "url": "https://www.decanter.com/",
+    "name": "Decanter",
+    "category": "ECO",
+    "slug": "decanter_com"
+  },
+  {
+    "url": "https://agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/wine_en",
+    "name": "European Commission — Wine Market Observatory",
+    "category": "ECO",
+    "slug": "agriculture_ec_europa_eu"
+  },
+  {
+    "url": "https://www.fao.org/faostat/en/",
+    "name": "FAOSTAT",
+    "category": "ECO",
+    "slug": "fao_org"
+  },
+  {
+    "url": "https://globalwineinstitute.org/",
+    "name": "Global Wine Business Institute",
+    "category": "ECO",
+    "slug": "globalwineinstitute_org"
+  },
+  {
+    "url": "https://www.oemv.es/",
+    "name": "OeMv — Observatorio Español del Mercado del Vino",
+    "category": "ECO",
+    "slug": "oemv_es"
+  },
+  {
+    "url": "https://www.oiv.int/what-we-do/statistics",
+    "name": "OIV — Statistiche",
+    "category": "ECO",
+    "slug": "oiv_int"
+  },
+  {
+    "url": "https://www.rabobank.com/",
+    "name": "Rabobank",
+    "category": "ECO",
+    "slug": "rabobank_com"
+  },
+  {
+    "url": "https://www.statista.com/",
+    "name": "Statista",
+    "category": "ECO",
+    "slug": "statista_com"
+  },
+  {
+    "url": "https://www.thedrinksbusiness.com/",
+    "name": "The Drinks Business",
+    "category": "ECO",
+    "slug": "thedrinksbusiness_com"
+  },
+  {
+    "url": "https://comtradeplus.un.org/",
+    "name": "UN Comtrade",
+    "category": "ECO",
+    "slug": "comtradeplus_un_org"
+  },
+  {
+    "url": "https://www.vinexpo.com/",
+    "name": "Vinexposium",
+    "category": "ECO",
+    "slug": "vinexpo_com"
+  },
+  {
+    "url": "https://winebusiness.sonoma.edu/",
+    "name": "Wine Business Institute — Sonoma State",
+    "category": "ECO",
+    "slug": "winebusiness_sonoma_edu"
+  },
+  {
+    "url": "https://economics.adelaide.edu.au/wine-economics/",
+    "name": "Wine Economics Research Centre — Adelaide",
+    "category": "ECO",
+    "slug": "economics_adelaide_edu_au"
+  },
+  {
+    "url": "https://www.wineintelligence.com/",
+    "name": "Wine Intelligence",
+    "category": "ECO",
+    "slug": "wineintelligence_com"
+  },
+  {
+    "url": "https://www.wine-searcher.com/",
+    "name": "Wine-Searcher",
+    "category": "ECO",
+    "slug": "wine_searcher_com"
+  },
+  {
+    "url": "https://www.winebusiness.com/",
+    "name": "WineBusiness.com",
+    "category": "ECO",
+    "slug": "winebusiness_com"
+  },
+  {
+    "url": "https://wits.worldbank.org/",
+    "name": "World Bank — WITS",
+    "category": "ECO",
+    "slug": "wits_worldbank_org"
+  },
+  {
+    "url": "https://answerthepublic.com/",
+    "name": "AnswerThePublic",
+    "category": "MKT",
+    "slug": "answerthepublic_com"
+  },
+  {
+    "url": "https://scholar.google.com/",
+    "name": "Google Scholar",
+    "category": "MKT",
+    "slug": "scholar_google_com"
+  },
+  {
+    "url": "https://trends.google.com/",
+    "name": "Google Trends",
+    "category": "MKT",
+    "slug": "trends_google_com"
+  },
+  {
+    "url": "https://www.facebook.com/business/",
+    "name": "Meta Business",
+    "category": "MKT",
+    "slug": "facebook_com"
+  },
+  {
+    "url": "https://www.prowein.com/",
+    "name": "ProWein",
+    "category": "MKT",
+    "slug": "prowein_com"
+  },
+  {
+    "url": "https://www.semrush.com/",
+    "name": "Semrush",
+    "category": "MKT",
+    "slug": "semrush_com"
+  },
+  {
+    "url": "https://www.similarweb.com/",
+    "name": "Similarweb",
+    "category": "MKT",
+    "slug": "similarweb_com"
+  },
+  {
+    "url": "https://www.thinkwithgoogle.com/",
+    "name": "Think with Google",
+    "category": "MKT",
+    "slug": "thinkwithgoogle_com"
+  },
+  {
+    "url": "https://www.vivino.com/",
+    "name": "Vivino",
+    "category": "MKT",
+    "slug": "vivino_com"
+  },
+  {
+    "url": "https://www.wineaustralia.com/",
+    "name": "Wine Australia",
+    "category": "MKT",
+    "slug": "wineaustralia_com"
+  },
+  {
+    "url": "https://www.wineenthusiast.com/",
+    "name": "Wine Enthusiast",
+    "category": "MKT",
+    "slug": "wineenthusiast_com"
+  },
+  {
+    "url": "https://winefolly.com/",
+    "name": "Wine Folly",
+    "category": "MKT",
+    "slug": "winefolly_com"
+  },
+  {
+    "url": "https://wineinstitute.org/",
+    "name": "Wine Institute",
+    "category": "MKT",
+    "slug": "wineinstitute_org"
+  },
+  {
+    "url": "https://winemarketcouncil.com/",
+    "name": "Wine Market Council (USA)",
+    "category": "MKT",
+    "slug": "winemarketcouncil_com"
+  },
+  {
+    "url": "https://wineopinions.com/",
+    "name": "Wine Opinions",
+    "category": "MKT",
+    "slug": "wineopinions_com"
+  },
+  {
+    "url": "https://www.agea.gov.it/",
+    "name": "AGEA",
+    "category": "LAW",
+    "slug": "agea_gov_it"
+  },
+  {
+    "url": "https://inspection.canada.ca/",
+    "name": "CFIA — Canada",
+    "category": "LAW",
+    "slug": "inspection_canada_ca"
+  },
+  {
+    "url": "https://ec.europa.eu/agriculture/eambrosia/",
+    "name": "eAmbrosia — Registro UE DOP/IGP",
+    "category": "LAW",
+    "slug": "ec_europa_eu"
+  },
+  {
+    "url": "https://www.efsa.europa.eu/",
+    "name": "EFSA",
+    "category": "LAW",
+    "slug": "efsa_europa_eu"
+  },
+  {
+    "url": "https://eur-lex.europa.eu/",
+    "name": "EUR-Lex",
+    "category": "LAW",
+    "slug": "eur_lex_europa_eu"
+  },
+  {
+    "url": "https://www.gazzettaufficiale.it/",
+    "name": "Gazzetta Ufficiale",
+    "category": "LAW",
+    "slug": "gazzettaufficiale_it"
+  },
+  {
+    "url": "https://www.ippc.int/",
+    "name": "IPPC",
+    "category": "LAW",
+    "slug": "ippc_int"
+  },
+  {
+    "url": "https://www.masaf.gov.it/",
+    "name": "MASAF",
+    "category": "LAW",
+    "slug": "masaf_gov_it"
+  },
+  {
+    "url": "https://www.normattiva.it/",
+    "name": "Normattiva",
+    "category": "LAW",
+    "slug": "normattiva_it"
+  },
+  {
+    "url": "https://www.ttb.gov/",
+    "name": "TTB — USA",
+    "category": "LAW",
+    "slug": "ttb_gov"
+  },
+  {
+    "url": "https://www.usda.gov/",
+    "name": "USDA",
+    "category": "LAW",
+    "slug": "usda_gov"
+  },
+  {
+    "url": "https://www.wipo.int/",
+    "name": "WIPO",
+    "category": "LAW",
+    "slug": "wipo_int"
+  },
+  {
+    "url": "https://agricola.nal.usda.gov/",
+    "name": "AGRICOLA",
+    "category": "SCI",
+    "slug": "agricola_nal_usda_gov"
+  },
+  {
+    "url": "https://www.ajevonline.org/",
+    "name": "AJEV — Am. J. Enology and Viticulture",
+    "category": "SCI",
+    "slug": "ajevonline_org"
+  },
+  {
+    "url": "https://core.ac.uk/",
+    "name": "CORE",
+    "category": "SCI",
+    "slug": "core_ac_uk"
+  },
+  {
+    "url": "https://cals.cornell.edu/",
+    "name": "Cornell University Library",
+    "category": "SCI",
+    "slug": "cals_cornell_edu"
+  },
+  {
+    "url": "https://search.crossref.org/",
+    "name": "Crossref",
+    "category": "SCI",
+    "slug": "search_crossref_org"
+  },
+  {
+    "url": "https://doaj.org/",
+    "name": "DOAJ",
+    "category": "SCI",
+    "slug": "doaj_org"
+  },
+  {
+    "url": "https://agris.fao.org/",
+    "name": "FAO AGRIS",
+    "category": "SCI",
+    "slug": "agris_fao_org"
+  },
+  {
+    "url": "https://www.dovepress.com/",
+    "name": "International Journal of Wine Research",
+    "category": "SCI",
+    "slug": "dovepress_com"
+  },
+  {
+    "url": "https://ives-openscience.eu/",
+    "name": "IVES Open Science",
+    "category": "SCI",
+    "slug": "ives_openscience_eu"
+  },
+  {
+    "url": "https://www.tandfonline.com/journals/cjwr20",
+    "name": "Journal of Wine Research",
+    "category": "SCI",
+    "slug": "tandfonline_com"
+  },
+  {
+    "url": "https://oeno-one.eu/",
+    "name": "OENO One",
+    "category": "SCI",
+    "slug": "oeno_one_eu"
+  },
+  {
+    "url": "https://explore.openaire.eu/",
+    "name": "OpenAIRE",
+    "category": "SCI",
+    "slug": "explore_openaire_eu"
+  },
+  {
+    "url": "https://openalex.org/",
+    "name": "OpenAlex",
+    "category": "SCI",
+    "slug": "openalex_org"
+  },
+  {
+    "url": "https://pubag.nal.usda.gov/",
+    "name": "PubAg — USDA",
+    "category": "SCI",
+    "slug": "pubag_nal_usda_gov"
+  },
+  {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "name": "PubMed",
+    "category": "SCI",
+    "slug": "pubmed_ncbi_nlm_nih_gov"
+  },
+  {
+    "url": "https://www.researchgate.net/",
+    "name": "ResearchGate",
+    "category": "SCI",
+    "slug": "researchgate_net"
+  },
+  {
+    "url": "https://www.semanticscholar.org/",
+    "name": "Semantic Scholar",
+    "category": "SCI",
+    "slug": "semanticscholar_org"
+  },
+  {
+    "url": "https://vdj.pensoft.net/",
+    "name": "Viticulture Data Journal",
+    "category": "SCI",
+    "slug": "vdj_pensoft_net"
+  },
+  {
+    "url": "https://www.vitis-journal.com/",
+    "name": "VITIS — Journal of Grapevine Research",
+    "category": "SCI",
+    "slug": "vitis_journal_com"
+  },
+  {
+    "url": "https://www.vitis-vea.de/",
+    "name": "VITIS-VEA",
+    "category": "SCI",
+    "slug": "vitis_vea_de"
+  },
+  {
+    "url": "https://www.agroscope.admin.ch/",
+    "name": "Agroscope",
+    "category": "VIT",
+    "slug": "agroscope_admin_ch"
+  },
+  {
+    "url": "https://www.awri.com.au/",
+    "name": "AWRI — Australian Wine Research Institute",
+    "category": "VIT",
+    "slug": "awri_com_au"
+  },
+  {
+    "url": "https://www.sustainablewinegrowing.org/",
+    "name": "California Sustainable Winegrowing",
+    "category": "VIT",
+    "slug": "sustainablewinegrowing_org"
+  },
+  {
+    "url": "https://grapesandwine.cals.cornell.edu/",
+    "name": "Cornell — Grapes & Wine",
+    "category": "VIT",
+    "slug": "grapesandwine_cals_cornell_edu"
+  },
+  {
+    "url": "https://www.crea.gov.it/",
+    "name": "CREA — Viticoltura ed Enologia",
+    "category": "VIT",
+    "slug": "crea_gov_it"
+  },
+  {
+    "url": "https://www.hs-geisenheim.de/",
+    "name": "Hochschule Geisenheim University",
+    "category": "VIT",
+    "slug": "hs_geisenheim_de"
+  },
+  {
+    "url": "https://www.vignevin.com/",
+    "name": "IFV — Institut Français de la Vigne et du Vin",
+    "category": "VIT",
+    "slug": "vignevin_com"
+  },
+  {
+    "url": "https://www.inrae.fr/",
+    "name": "INRAE",
+    "category": "VIT",
+    "slug": "inrae_fr"
+  },
+  {
+    "url": "https://www.julius-kuehn.de/",
+    "name": "Julius Kühn-Institut",
+    "category": "VIT",
+    "slug": "julius_kuehn_de"
+  },
+  {
+    "url": "https://www.canr.msu.edu/",
+    "name": "Michigan State University",
+    "category": "VIT",
+    "slug": "canr_msu_edu"
+  },
+  {
+    "url": "https://extension.oregonstate.edu/",
+    "name": "Oregon State University Extension",
+    "category": "VIT",
+    "slug": "extension_oregonstate_edu"
+  },
+  {
+    "url": "https://extension.psu.edu/",
+    "name": "Penn State Extension — Viticulture",
+    "category": "VIT",
+    "slug": "extension_psu_edu"
+  },
+  {
+    "url": "https://www.slu.se/",
+    "name": "SLU — Swedish University of Agricultural Sciences",
+    "category": "VIT",
+    "slug": "slu_se"
+  },
+  {
+    "url": "https://wineserver.ucdavis.edu/",
+    "name": "UC Davis — Viticulture & Enology",
+    "category": "VIT",
+    "slug": "wineserver_ucdavis_edu"
+  },
+  {
+    "url": "https://www.uncuyo.edu.ar/",
+    "name": "Universidad Nacional de Cuyo",
+    "category": "VIT",
+    "slug": "uncuyo_edu_ar"
+  },
+  {
+    "url": "https://www.u-bordeaux.com/",
+    "name": "University of Bordeaux",
+    "category": "VIT",
+    "slug": "u_bordeaux_com"
+  },
+  {
+    "url": "https://uchile.cl/",
+    "name": "University of Chile",
+    "category": "VIT",
+    "slug": "uchile_cl"
+  },
+  {
+    "url": "https://extension.umn.edu/",
+    "name": "University of Minnesota Extension",
+    "category": "VIT",
+    "slug": "extension_umn_edu"
+  },
+  {
+    "url": "https://www.sun.ac.za/",
+    "name": "University of Stellenbosch",
+    "category": "VIT",
+    "slug": "sun_ac_za"
+  },
+  {
+    "url": "https://www.vt.edu/",
+    "name": "Virginia Tech",
+    "category": "VIT",
+    "slug": "vt_edu"
+  },
+  {
+    "url": "https://wine.wsu.edu/",
+    "name": "Washington State University — Viticulture",
+    "category": "VIT",
+    "slug": "wine_wsu_edu"
+  },
+  {
+    "url": "https://www.cabi.org/",
+    "name": "CABI",
+    "category": "FITO",
+    "slug": "cabi_org"
+  },
+  {
+    "url": "https://www.eppo.int/",
+    "name": "EPPO",
+    "category": "FITO",
+    "slug": "eppo_int"
+  },
+  {
+    "url": "https://food.ec.europa.eu/plants/pesticides_en",
+    "name": "European Commission — Plant Health & Pesticides",
+    "category": "FITO",
+    "slug": "food_ec_europa_eu"
+  },
+  {
+    "url": "https://plantwiseplusknowledgebank.org/",
+    "name": "PlantwisePlus Knowledge Bank",
+    "category": "FITO",
+    "slug": "plantwiseplusknowledgebank_org"
+  },
+  {
+    "url": "https://ipm.ucanr.edu/",
+    "name": "UC IPM",
+    "category": "FITO",
+    "slug": "ipm_ucanr_edu"
+  },
+  {
+    "url": "https://www.aphis.usda.gov/",
+    "name": "USDA APHIS",
+    "category": "FITO",
+    "slug": "aphis_usda_gov"
+  },
+  {
+    "url": "https://dataspace.copernicus.eu/",
+    "name": "Copernicus Data Space Ecosystem",
+    "category": "PV",
+    "slug": "dataspace_copernicus_eu"
+  },
+  {
+    "url": "https://step.esa.int/",
+    "name": "ESA SNAP",
+    "category": "PV",
+    "slug": "step_esa_int"
+  },
+  {
+    "url": "https://github.com/",
+    "name": "GitHub",
+    "category": "PV",
+    "slug": "github_com"
+  },
+  {
+    "url": "https://earthengine.google.com/",
+    "name": "Google Earth Engine",
+    "category": "PV",
+    "slug": "earthengine_google_com"
+  },
+  {
+    "url": "https://grass.osgeo.org/",
+    "name": "GRASS GIS",
+    "category": "PV",
+    "slug": "grass_osgeo_org"
+  },
+  {
+    "url": "https://www.earthdata.nasa.gov/",
+    "name": "NASA Earthdata",
+    "category": "PV",
+    "slug": "earthdata_nasa_gov"
+  },
+  {
+    "url": "https://opencv.org/",
+    "name": "OpenCV",
+    "category": "PV",
+    "slug": "opencv_org"
+  },
+  {
+    "url": "https://www.opendronemap.org/",
+    "name": "OpenDroneMap",
+    "category": "PV",
+    "slug": "opendronemap_org"
+  },
+  {
+    "url": "https://planetarycomputer.microsoft.com/",
+    "name": "Planetary Computer",
+    "category": "PV",
+    "slug": "planetarycomputer_microsoft_com"
+  },
+  {
+    "url": "https://postgis.net/",
+    "name": "PostGIS",
+    "category": "PV",
+    "slug": "postgis_net"
+  },
+  {
+    "url": "https://www.python.org/",
+    "name": "Python",
+    "category": "PV",
+    "slug": "python_org"
+  },
+  {
+    "url": "https://pytorch.org/",
+    "name": "PyTorch",
+    "category": "PV",
+    "slug": "pytorch_org"
+  },
+  {
+    "url": "https://qgis.org/",
+    "name": "QGIS",
+    "category": "PV",
+    "slug": "qgis_org"
+  },
+  {
+    "url": "https://www.r-project.org/",
+    "name": "R Project",
+    "category": "PV",
+    "slug": "r_project_org"
+  },
+  {
+    "url": "https://scikit-learn.org/",
+    "name": "scikit-learn",
+    "category": "PV",
+    "slug": "scikit_learn_org"
+  },
+  {
+    "url": "https://stacspec.org/",
+    "name": "STAC",
+    "category": "PV",
+    "slug": "stacspec_org"
+  },
+  {
+    "url": "https://www.tensorflow.org/",
+    "name": "TensorFlow",
+    "category": "PV",
+    "slug": "tensorflow_org"
+  },
+  {
+    "url": "https://earthexplorer.usgs.gov/",
+    "name": "USGS EarthExplorer",
+    "category": "PV",
+    "slug": "earthexplorer_usgs_gov"
+  },
+  {
+    "url": "https://www.whiteboxgeo.com/",
+    "name": "WhiteboxTools",
+    "category": "PV",
+    "slug": "whiteboxgeo_com"
+  },
+  {
+    "url": "https://www.esa.int/Applications/Observing_the_Earth",
+    "name": "ESA — Earth Observation",
+    "category": "RS",
+    "slug": "esa_int"
+  },
+  {
+    "url": "https://landsat.gsfc.nasa.gov/",
+    "name": "Landsat",
+    "category": "RS",
+    "slug": "landsat_gsfc_nasa_gov"
+  },
+  {
+    "url": "https://www.nasa.gov/",
+    "name": "NASA",
+    "category": "RS",
+    "slug": "nasa_gov"
+  },
+  {
+    "url": "https://modis.gsfc.nasa.gov/",
+    "name": "NASA MODIS",
+    "category": "RS",
+    "slug": "modis_gsfc_nasa_gov"
+  },
+  {
+    "url": "https://openaerialmap.org/",
+    "name": "OpenAerialMap",
+    "category": "RS",
+    "slug": "openaerialmap_org"
+  },
+  {
+    "url": "https://www.planet.com/",
+    "name": "Planet",
+    "category": "RS",
+    "slug": "planet_com"
+  },
+  {
+    "url": "https://climate.copernicus.eu/",
+    "name": "Copernicus Climate Change Service (C3S)",
+    "category": "CLM",
+    "slug": "climate_copernicus_eu"
+  },
+  {
+    "url": "https://www.eea.europa.eu/",
+    "name": "EEA — European Environment Agency",
+    "category": "CLM",
+    "slug": "eea_europa_eu"
+  },
+  {
+    "url": "https://cds.climate.copernicus.eu/",
+    "name": "ERA5 — Climate Data Store",
+    "category": "CLM",
+    "slug": "cds_climate_copernicus_eu"
+  },
+  {
+    "url": "https://esdac.jrc.ec.europa.eu/",
+    "name": "ESDAC — European Soil Data Centre",
+    "category": "CLM",
+    "slug": "esdac_jrc_ec_europa_eu"
+  },
+  {
+    "url": "https://drought.emergency.copernicus.eu/",
+    "name": "European Drought Observatory",
+    "category": "CLM",
+    "slug": "drought_emergency_copernicus_eu"
+  },
+  {
+    "url": "https://www.isric.org/",
+    "name": "ISRIC — World Soil Information",
+    "category": "CLM",
+    "slug": "isric_org"
+  },
+  {
+    "url": "https://meteostat.net/",
+    "name": "Meteostat",
+    "category": "CLM",
+    "slug": "meteostat_net"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/",
+    "name": "NASA POWER",
+    "category": "CLM",
+    "slug": "power_larc_nasa_gov"
+  },
+  {
+    "url": "https://open-meteo.com/",
+    "name": "Open-Meteo",
+    "category": "CLM",
+    "slug": "open_meteo_com"
+  },
+  {
+    "url": "https://www.worldclim.org/",
+    "name": "WorldClim",
+    "category": "CLM",
+    "slug": "worldclim_org"
+  },
+  {
+    "url": "https://data.world/",
+    "name": "data.world",
+    "category": "DATA",
+    "slug": "data_world"
+  },
+  {
+    "url": "https://dataverse.org/",
+    "name": "Dataverse",
+    "category": "DATA",
+    "slug": "dataverse_org"
+  },
+  {
+    "url": "https://datadryad.org/",
+    "name": "Dryad",
+    "category": "DATA",
+    "slug": "datadryad_org"
+  },
+  {
+    "url": "https://figshare.com/",
+    "name": "Figshare",
+    "category": "DATA",
+    "slug": "figshare_com"
+  },
+  {
+    "url": "https://huggingface.co/datasets",
+    "name": "Hugging Face Datasets",
+    "category": "DATA",
+    "slug": "huggingface_co"
+  },
+  {
+    "url": "https://www.kaggle.com/datasets",
+    "name": "Kaggle Datasets",
+    "category": "DATA",
+    "slug": "kaggle_com"
+  },
+  {
+    "url": "https://zenodo.org/",
+    "name": "Zenodo",
+    "category": "DATA",
+    "slug": "zenodo_org"
+  },
+  {
+    "url": "https://climate-adapt.eea.europa.eu/",
+    "name": "Climate-ADAPT",
+    "category": "PORT",
+    "slug": "climate_adapt_eea_europa_eu"
+  },
+  {
+    "url": "https://cordis.europa.eu/",
+    "name": "CORDIS",
+    "category": "PORT",
+    "slug": "cordis_europa_eu"
+  },
+  {
+    "url": "https://eu-cap-network.ec.europa.eu/",
+    "name": "EU CAP Network / EIP-AGRI",
+    "category": "PORT",
+    "slug": "eu_cap_network_ec_europa_eu"
+  },
+  {
+    "url": "https://eic.ec.europa.eu/",
+    "name": "European Innovation Council",
+    "category": "PORT",
+    "slug": "eic_ec_europa_eu"
+  },
+  {
+    "url": "https://growine.it/",
+    "name": "GROWINE — Wine Consulting",
+    "category": "PORT",
+    "slug": "growine_it"
+  },
+  {
+    "url": "https://www.linkedin.com/in/alberto-cugnetto-ph-d-03aa3418/",
+    "name": "LinkedIn",
+    "category": "PORT",
+    "slug": "linkedin_com"
+  }
+]

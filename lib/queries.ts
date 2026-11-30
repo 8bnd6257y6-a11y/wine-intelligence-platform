@@ -1,10 +1,15 @@
 import { createClient } from '@/lib/supabase/server';
+import demoReports from '@/data/demo/reports.json';
+import demoIndicators from '@/data/demo/indicators.json';
+import demoSources from '@/data/demo/sources.json';
 
 /**
- * Query lato server verso Supabase. L'anon key + RLS fanno sì che vengano
- * restituite SOLO le righe che il ruolo corrente può vedere: le query qui
- * sono sicure di default (niente bypass della sicurezza lato client).
+ * Query lato server. In produzione leggono Supabase (anon key + RLS: solo le righe
+ * che il ruolo corrente può vedere). In DEMO (NEXT_PUBLIC_DEMO_MODE=true, build
+ * statica su GitHub Pages) leggono i JSON baked-in in data/demo/.
  */
+
+const DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
 export type ReportSummary = {
   slug: string;
@@ -18,6 +23,12 @@ export type ReportSummary = {
 };
 
 export async function getLatestReports(limit = 5): Promise<ReportSummary[]> {
+  if (DEMO) {
+    return (demoReports as unknown as ReportSummary[])
+      .filter((r) => r.access_level === 'public')
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, limit);
+  }
   try {
     const supabase = await createClient();
     const { data } = await supabase
@@ -33,6 +44,12 @@ export async function getLatestReports(limit = 5): Promise<ReportSummary[]> {
 }
 
 export async function getReportsPage(params: { q?: string; category?: string }): Promise<ReportSummary[]> {
+  if (DEMO) {
+    let rows = (demoReports as unknown as ReportSummary[]).filter((r) => r.access_level === 'public');
+    if (params.q) rows = rows.filter((r) => r.title.toLowerCase().includes(params.q!.toLowerCase()));
+    if (params.category) rows = rows.filter((r) => r.category === params.category);
+    return rows.sort((a, b) => b.date.localeCompare(a.date));
+  }
   try {
     const supabase = await createClient();
     let query = supabase
@@ -50,6 +67,10 @@ export async function getReportsPage(params: { q?: string; category?: string }):
 }
 
 export async function getReportBySlug(slug: string): Promise<any | null> {
+  if (DEMO) {
+    const r = (demoReports as unknown as any[]).find((x) => x.slug === slug && x.access_level === 'public');
+    return r ?? null;
+  }
   try {
     const supabase = await createClient();
     // RLS: se il report non è published o il tier non basta, qui arriva null → 404
@@ -72,6 +93,7 @@ export async function getReportBySlug(slug: string): Promise<any | null> {
 }
 
 export async function getSources() {
+  if (DEMO) return demoSources as unknown as { slug: string; name: string; url: string; category: string; description: string | null; logo_url: string | null }[];
   try {
     const supabase = await createClient();
     const { data } = await supabase
@@ -86,6 +108,38 @@ export async function getSources() {
   }
 }
 
+export async function getInsights(): Promise<any[]> {
+  if (DEMO) return []; // nessun insight statico in demo
+  try {
+    const supabase = await createClient();
+    // RLS: solo published e accessibili al tier corrente
+    const { data } = await supabase
+      .from('insights')
+      .select('slug, title, excerpt, cover_url, access_level, published_at')
+      .eq('status', 'published')
+      .order('published_at', { ascending: false });
+    return data ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export async function getInsightBySlug(slug: string): Promise<any | null> {
+  if (DEMO) return null;
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from('insights')
+      .select('*')
+      .eq('slug', slug)
+      .eq('status', 'published')
+      .maybeSingle();
+    return data ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export type IndicatorRow = {
   indicator_key: string;
   label: string;
@@ -97,6 +151,7 @@ export type IndicatorRow = {
 };
 
 export async function getIndicators(): Promise<IndicatorRow[]> {
+  if (DEMO) return demoIndicators as unknown as IndicatorRow[];
   try {
     const supabase = await createClient();
     const { data } = await supabase

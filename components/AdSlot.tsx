@@ -10,6 +10,8 @@ export default async function AdSlot({
 }: {
   position: 'home_top' | 'home_sidebar' | 'report_inline' | 'reports_sidebar' | 'newsletter_banner' | 'observatory_sidebar';
 }) {
+  // In demo statica gli slot ads non existemo (niente DB): non renderizzare nulla.
+  if (process.env.DEMO_EXPORT === '1') return null;
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
 

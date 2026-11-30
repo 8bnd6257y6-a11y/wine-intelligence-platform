@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 
 /**
@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/server';
  * tabelle riservate fallisce comunque senza il ruolo.
  */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  if (process.env.DEMO_EXPORT === '1') notFound(); // demo statica: niente backend
   const supabase = await createClient();
   const {
     data: { user },

@@ -2,8 +2,6 @@ import { getSources } from '@/lib/queries';
 import { buildMetadata } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
 
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return buildMetadata({

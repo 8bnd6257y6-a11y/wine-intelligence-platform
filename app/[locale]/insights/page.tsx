@@ -1,9 +1,7 @@
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
+import { getInsights } from '@/lib/queries';
 import { buildMetadata } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -17,17 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function InsightsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  let items: any[] = [];
-  try {
-    const supabase = await createClient();
-    // RLS: solo published e accessibili al tier corrente
-    const { data } = await supabase
-      .from('insights')
-      .select('slug, title, excerpt, cover_url, access_level, published_at')
-      .eq('status', 'published')
-      .order('published_at', { ascending: false });
-    items = data ?? [];
-  } catch {}
+  const items = await getInsights();
 
   return (
     <main className="section">

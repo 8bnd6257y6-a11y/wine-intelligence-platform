@@ -3,8 +3,6 @@ import AdSlot from '@/components/AdSlot';
 import NewsletterForm from '@/components/NewsletterForm';
 import { getLatestReports } from '@/lib/queries';
 
-export const dynamic = 'force-dynamic';
-
 const sections = [
   { href: 'market-data', label: 'Wine Market Data', desc: 'Produzione, consumi, import/export, superfici, prezzi e giacenze per Paese e categoria.' },
   { href: 'reports', label: 'Wine Reports', desc: 'Archivio dei report giornalieri e delle analisi, con livelli di accesso.' },

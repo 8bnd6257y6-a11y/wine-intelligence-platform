@@ -10,6 +10,10 @@ export default function LoginPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
+      setMessage('Versione demo: login non attivo. La versione completa richiede registrazione su Supabase.');
+      return;
+    }
     setMessage(null);
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });

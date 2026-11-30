@@ -5,7 +5,12 @@ import AdSlot from '@/components/AdSlot';
 import { articleJsonLd, buildMetadata } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
 
-export const dynamic = 'force-dynamic';
+// In demo (export statico) enumero tutti gli slug; in produzione il render è on-demand (RLS).
+export async function generateStaticParams() {
+  if (process.env.DEMO_EXPORT !== '1') return [];
+  const { default: demoReports } = await import('@/data/demo/reports.json');
+  return (demoReports as unknown as { slug: string }[]).map((r) => ({ slug: r.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;

@@ -1,10 +1,16 @@
 import { readFileSync } from 'node:fs';
 
+// DEMO_EXPORT=1 → build statica (output: 'export') per la versione demo su GitHub Pages,
+// con dati baked-in da data/demo/*.json e senza API dinamiche.
+const DEMO = process.env.DEMO_EXPORT === '1';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  ...(DEMO ? { output: 'export', images: { unoptimized: true } } : {}),
   // Le immagini legacy restano sul dominio viejo fino al cutover; poi migrano su Supabase Storage.
   images: {
+    unoptimized: DEMO,
     remotePatterns: [
       { protocol: 'https', hostname: '8bnd6257y6-a11y.github.io' },
       { protocol: 'https', hostname: '**.supabase.co' },
@@ -40,7 +46,9 @@ const nextConfig = {
     ];
   },
   // Normalizzazione URL interne: /reports/2026-11-30(.html) -> /it/reports/2026-11-30
+  // (non applies in modalità demo statica: i redirect 301 arrivano con il deploy Vercel)
   async redirects() {
+    if (DEMO) return [];
     const mapPath = new URL('./docs/LEGACY_REDIRECT_MAP.csv', import.meta.url);
     const rows = readFileSync(mapPath, 'utf8').trim().split('\n').slice(1);
     return rows.map((row) => {

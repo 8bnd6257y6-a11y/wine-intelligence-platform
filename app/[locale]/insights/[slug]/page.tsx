@@ -1,18 +1,19 @@
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { getInsightBySlug } from '@/lib/queries';
 import { articleJsonLd, buildMetadata } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
 
-export const dynamic = 'force-dynamic';
+export async function generateStaticParams() {
+  return []; // demo: nessun insight statico; produzione: render on-demand
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
-  const supabase = await createClient();
-  const { data } = await supabase.from('insights').select('title, excerpt').eq('slug', slug).eq('status', 'published').maybeSingle();
-  if (!data) return { title: 'Insight non trovato' };
+  const insight = await getInsightBySlug(slug);
+  if (!insight) return { title: 'Insight non trovato' };
   return buildMetadata({
-    title: data.title,
-    description: data.excerpt ?? data.title,
+    title: insight.title,
+    description: insight.excerpt ?? insight.title,
     locale: locale as Locale,
     path: `/insights/${slug}`,
   });
@@ -20,14 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function InsightPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
-  const supabase = await createClient();
   // RLS filtra per tier: contenuto premium senza ruolo → null → 404
-  const { data: insight } = await supabase
-    .from('insights')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .maybeSingle();
+  const insight = await getInsightBySlug(slug);
   if (!insight) notFound();
 
   const jsonLd = articleJsonLd({

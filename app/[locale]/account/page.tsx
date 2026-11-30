@@ -1,8 +1,9 @@
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import AccountPanel from './account-panel';
 
 export default async function AccountPage() {
+  if (process.env.DEMO_EXPORT === '1') notFound(); // demo statica: niente sessione
   const supabase = await createClient();
   const {
     data: { user },

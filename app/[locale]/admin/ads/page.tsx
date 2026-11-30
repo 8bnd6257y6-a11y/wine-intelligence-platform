@@ -1,8 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { toggleAdSlot } from '../actions';
 
-export const dynamic = 'force-dynamic';
-
 export default async function AdminAdsPage() {
   const supabase = await createClient();
   const { data: slots } = await supabase

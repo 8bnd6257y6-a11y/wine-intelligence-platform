@@ -6,6 +6,9 @@ import { createClient } from '@/lib/supabase/server';
  * Usato da: verifica email, reset password, login magic link.
  */
 export async function GET(request: Request) {
+  if (process.env.DEMO_EXPORT === '1') {
+    return NextResponse.redirect(new URL('/it/auth/login?demo=1', request.url));
+  }
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
   const next = searchParams.get('next') ?? '/it/account';

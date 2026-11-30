@@ -8,6 +8,9 @@ import { canAccess } from '@/lib/roles';
  * In futuro: tier premium per dataset completi — basta cambiare canAccess('premium').
  */
 export async function GET() {
+  if (process.env.DEMO_EXPORT === '1') {
+    return NextResponse.json({ error: 'export disponibile solo nella versione completa (con account)' }, { status: 503 });
+  }
   if (!(await canAccess('registered'))) {
     return NextResponse.json({ error: 'accesso richiesto: registrazione gratuita' }, { status: 401 });
   }
