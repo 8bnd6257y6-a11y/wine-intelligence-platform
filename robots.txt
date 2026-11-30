@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /it/admin
+Disallow: /en/admin
+Disallow: /it/account
+Disallow: /en/account
+
