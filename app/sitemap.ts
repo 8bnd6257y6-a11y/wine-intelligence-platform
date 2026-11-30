@@ -41,6 +41,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         });
       }
     }
+
+    const { data: insights } = await supabase
+      .from('insights')
+      .select('slug, updated_at')
+      .eq('status', 'published')
+      .eq('access_level', 'public')
+      .order('published_at', { ascending: false });
+
+    for (const it of insights ?? []) {
+      for (const locale of locales) {
+        entries.push({
+          url: `${base}/${locale}/insights/${it.slug}`,
+          lastModified: it.updated_at,
+          changeFrequency: 'weekly',
+          priority: 0.6,
+        });
+      }
+    }
   } catch {
     // DB non ancora configurato (build senza env): sitemap con sole pagine statiche
   }

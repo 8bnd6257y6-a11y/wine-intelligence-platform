@@ -39,7 +39,28 @@ async function main() {
   await upsert('sources', sources, 'slug');
 
   const reports = JSON.parse(await readFile(`${OUT}/reports.json`, 'utf8'));
-  await upsert('reports', reports.map(({ stats, ...r }) => r), 'slug');
+  await upsert('reports', reports.map(({ blocks, ...r }) => r), 'slug');
+
+  // blocchi strutturati (kind='stats') collegati al report
+  const { data: reportIds } = await (
+    await fetch(`${SUPABASE_URL}/rest/v1/reports?select=id,slug`, {
+      headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+    })
+  ).json();
+  const bySlug = Object.fromEntries(reportIds.map((r) => [r.slug, r.id]));
+  for (const r of reports) {
+    if (!r.blocks?.length || !bySlug[r.slug]) continue;
+    await fetch(`${SUPABASE_URL}/rest/v1/report_blocks?report_id=eq.${bySlug[r.slug]}`, {
+      method: 'DELETE',
+      headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+    });
+    await upsert(
+      'report_blocks',
+      r.blocks.map((b, i) => ({ report_id: bySlug[r.slug], kind: b.kind, position: b.position ?? i, content: b.content, access_level: 'public' })),
+      'report_id,kind,position',
+    );
+  }
+  console.log('report_blocks caricati');
 
   const indicators = (await readFile(`${OUT}/indicators.jsonl`, 'utf8'))
     .trim().split('\n').map((l) => JSON.parse(l));

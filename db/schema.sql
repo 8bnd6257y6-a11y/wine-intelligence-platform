@@ -64,6 +64,7 @@ create table public.reports (
   access_level  public.access_level not null default 'public',
   seo_title     text,
   seo_description text,
+  verified      boolean not null default false,  -- i contenuti migrati dal legacy partono non verificati
   published_at  timestamptz,
   created_by    uuid references public.profiles (id),
   created_at    timestamptz not null default now(),
@@ -71,6 +72,30 @@ create table public.reports (
 );
 
 create index reports_status_date_idx on public.reports (status, date desc);
+
+-- ---------------------------------------------------------------------------
+-- Insights: contenuti editoriali (approfondimenti, analisi, interprétation)
+-- ---------------------------------------------------------------------------
+create table public.insights (
+  id            uuid primary key default uuid_generate_v4(),
+  slug          text not null unique,
+  title         text not null,
+  title_en      text,
+  excerpt       text,
+  excerpt_en    text,
+  body_md       text,
+  cover_url     text,
+  status        public.report_status not null default 'draft',
+  access_level  public.access_level not null default 'public',
+  seo_title     text,
+  seo_description text,
+  published_at  timestamptz,
+  created_by    uuid references public.profiles (id),
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+
+create index insights_status_idx on public.insights (status, published_at desc);
 
 -- Blocchi strutturati del report (notizie, statistiche, ricerca, fonti...)
 create table public.report_blocks (
@@ -252,6 +277,7 @@ create trigger on_auth_user_created
 alter table public.profiles              enable row level security;
 alter table public.sources                enable row level security;
 alter table public.reports                enable row level security;
+alter table public.insights               enable row level security;
 alter table public.report_blocks          enable row level security;
 alter table public.indicators             enable row level security;
 alter table public.attachments            enable row level security;
@@ -281,6 +307,12 @@ create policy "reports_read_by_tier" on public.reports for select
     and public.can_access(access_level)
   );
 create policy "reports_admin_all" on public.reports for all
+  using (public.has_role('admin')) with check (public.has_role('admin'));
+
+-- insights: stessa logica dei report
+create policy "insights_read_by_tier" on public.insights for select
+  using (status = 'published' and public.can_access(access_level));
+create policy "insights_admin_all" on public.insights for all
   using (public.has_role('admin')) with check (public.has_role('admin'));
 
 -- blocchi: ereditano il livello del report, ma possono essere più restrittivi

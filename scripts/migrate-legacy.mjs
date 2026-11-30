@@ -97,13 +97,22 @@ async function main() {
 
   console.log('Scarico fonti.html legacy...');
   const fonti = await get(`${LEGACY_RAW}/fonti.html`);
-  const sources = [...fonti.matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
-    url: m[1],
-    name: decode(strip(m[2])),
-    slug: new URL(m[1]).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/g, '_'),
-  }));
+  // fonti.html è divisa in sezioni <h3 class="cathead" id="ECO">…</h3><div class="fgrid">…
+  const parts = fonti.split(/<h3 class="cathead" id="([A-Z]+)">/);
+  const sources = [];
+  const seen = new Set();
+  for (let i = 1; i < parts.length; i += 2) {
+    const category = parts[i];
+    const segment = parts[i + 1];
+    for (const m of segment.matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const slug = new URL(m[1]).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/g, '_');
+      if (seen.has(slug)) continue;
+      seen.add(slug);
+      sources.push({ url: m[1], name: decode(strip(m[2])), category, slug });
+    }
+  }
   await writeFile(path.join(OUT, 'sources.json'), JSON.stringify(sources, null, 2));
-  console.log(`sources.json: ${sources.length} fonti`);
+  console.log(`sources.json: ${sources.length} fonti (con categoria)`);
 
   const reports = [];
   for (const slug of REPORT_SLUGS) {
@@ -117,7 +126,8 @@ async function main() {
       status: 'published',
       access_level: 'public',
       verified: false,
-      stats,
+      // il contenuto strutturato va in report_blocks (kind='stats')
+      blocks: stats.length ? [{ kind: 'stats', position: 0, content: { rows: stats } }] : [],
     });
     console.log(`report ${slug}: ${stats.length} righe statistiche`);
   }
